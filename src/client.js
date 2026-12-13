@@ -27,7 +27,7 @@ window.__ModuleLoader__.load({
     const DIALOG_ID = 'dsh-session-delete-dialog'
     const ROW_CONFIG_SLOT = 'plugins.row.config'
     const MODULE_NAME = '@hualiong/dsh-session-delete'
-    const ROW_ENTRY_ID = 'chameleon-session-delete'
+    const ROW_ENTRY_ID = 'session-delete'
 
     // --- locale ------------------------------------------------------------------
 
@@ -134,7 +134,7 @@ window.__ModuleLoader__.load({
     // --- shared delete flow -------------------------------------------------------
 
     function deleteSessionViaHost(sessionId) {
-      return fetch('/__chameleon/session/delete', {
+      return fetch('/__session-delete/delete', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ sessionId }),
@@ -153,7 +153,7 @@ window.__ModuleLoader__.load({
     // inert, so naming both costs nothing and needs no inventory round-trip.
     const ROW_CONFIG_KEYS = [
       `${MODULE_NAME}#${ROW_ENTRY_ID}`,
-      '@hualiong/dsh-plugin-suite#chameleon-session-delete',
+      '@hualiong/dsh-plugin-suite#session-delete',
     ]
 
     // The page is handed the row's own settings namespace by its owner, and a

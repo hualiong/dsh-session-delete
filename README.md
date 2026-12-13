@@ -23,7 +23,7 @@ dsh plugin --profile <profile> add @hualiong/dsh-session-delete
 - 可选暴露两个 agent 工具（默认开启，可在下面说的详细页里开关）：
   - `session_list`：按工作区分组浏览可见会话，可钻取到单个工作区的会话列表
   - `session_delete`：删除会话；拒绝删除调用者自己、拒绝删除运行中的会话
-- **本插件自己的详细页开关**：插件页 → **会话删除** 所在行右侧 **Configure** → "向 Agent 暴露会话工具"，拨动即生效。行页的 key 是 `<bundle 包名>#<行 id>`，本插件按两种发行形态各登记一次（套件内为 `@hualiong/dsh-plugin-suite#chameleon-session-delete`，单独安装为 `@hualiong/dsh-session-delete#chameleon-session-delete`）；未被行认领的 key 不会产生任何界面
+- **本插件自己的详细页开关**：插件页 → **会话删除** 所在行右侧 **Configure** → "向 Agent 暴露会话工具"，拨动即生效。行页的 key 是 `<bundle 包名>#<行 id>`，本插件按两种发行形态各登记一次（套件内为 `@hualiong/dsh-plugin-suite#session-delete`，单独安装为 `@hualiong/dsh-session-delete#session-delete`）；未被行认领的 key 不会产生任何界面
 - 界面删除路径始终可用，不受 `exposeAgentTools` 影响
 
 ## 运行时依赖
@@ -35,7 +35,9 @@ dsh plugin --profile <profile> add @hualiong/dsh-session-delete
 
 客户端半边用 `window.__ModuleLoader__` 的 `require` 取 `react` / `@deepseek-ai/dsh-client-store` / `@deepseek-ai/dsh-client-ui-primitives`，这些同样由 DSH 的客户端模块表提供，不经过 npm 解析。
 
-本插件依赖较新的 DSH：级联删除用的 `api-session/removed` 事件与配置页用的 `plugins.row.config` 槽位都是近期才有的。
+本插件依赖较新的 DSH：级联删除用的 `api-session/removed` 事件与配置页用的 `plugins.row.config` 槽位都是近期才有的。`0.4.4` 起以 `engines.dsh: ^0.3.0-rc.1` 声明兼容下限——宿主的兼容性 preflight 见到 `engines.dsh` 就只按它判定（上面的 peer 范围退化为 npm 元数据），装旧版 DSH 的 profile 请停留在 `0.4.1`～`0.4.3`。
+
+> **`0.4.4` 改名（breaking）**：行 id 由内部代号 `chameleon-session-delete` 对齐为 `session-delete`，宿主端点由 `POST /__chameleon/session/delete` 改为 `POST /__session-delete/delete`。为旧行 id 写过 profile patch 覆盖的（包括插件管理器写入的），升级时把 `- id: chameleon-session-delete` 改成 `- id: session-delete` 即可；未写过覆盖的无需动作。0.4.x 以前的消费者请留在旧版。
 
 ## 截图
 

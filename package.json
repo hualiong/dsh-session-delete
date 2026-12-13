@@ -1,6 +1,6 @@
 {
   "name": "@hualiong/dsh-session-delete",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "Delete sessions of a DeepSeek Harness profile from the UI: session-row menu item with a confirm dialog; the host endpoint deletes the log, projection cache and workspace accounting, cascading through the whole subagent tree. Optionally exposes session_list / session_delete to agents. Works in web and the desktop client alike.",
   "type": "module",
   "license": "MIT",
@@ -28,7 +28,8 @@
     "locale"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=20",
+    "dsh": "^0.3.0-rc.1"
   },
   "main": "src/index.js",
   "scripts": {
@@ -45,7 +46,7 @@
     "@deepseek-ai/dsh-home-paths": "0.2.0-rc.2"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-tools": "^0.2.0-rc.2",
+    "@deepseek-ai/dsh-tools": "^0.3.0-rc.1",
     "@deepseek-ai/schemastery": "^3.18.4"
   },
   "peerDependenciesMeta": {

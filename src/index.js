@@ -2,7 +2,7 @@
 //
 // Deletes one session end-to-end, together with the subagent sessions hanging
 // off it:
-//   POST /__chameleon/session/delete  - HTTP endpoint for the client button,
+//   POST /__session-delete/delete     - HTTP endpoint for the client button,
 //                                       driven by the person only
 //   session_list / session_delete     - agent tools (opt-out through the
 //                                       profile config key `exposeAgentTools`),
@@ -34,7 +34,7 @@ import z from '@deepseek-ai/schemastery'
 import { dshHomePath } from '@deepseek-ai/dsh-home-paths'
 import { defineTool } from '@deepseek-ai/dsh-tools'
 
-const name = 'chameleon-session-delete'
+const name = 'session-delete'
 // No required services: `webServer`, `workspaceRegistry` and `tools` are
 // optional (terminal-only and query-only profiles have none) and injected in
 // apply. `sessionQuery` and `storageDomain` are read defensively instead.
@@ -557,7 +557,7 @@ function apply(ctx, config) {
   function registerHttp(host, targetCtx) {
     targetCtx.effect(() => host.register({
       kind: 'exact',
-      path: '/__chameleon/session/delete',
+      path: '/__session-delete/delete',
       handler: async (req, res) => {
         if (req.method !== 'POST') {
           sendJson(res, 405, { error: 'method not allowed' })
