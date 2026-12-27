@@ -136,10 +136,10 @@ test('deletes a session and its subagent tree, and stops their work first', asyn
   assert.equal(fs.existsSync(childDir), false)
   assert.equal(proj.size, 0)
   assert.deepEqual(workspace.detached, [CHILD_ID, ROOT_ID])
-  assert.deepEqual(services.parallelCalls, [
-    ['workspace/session-stop', { sessionId: CHILD_ID }],
-    ['workspace/session-stop', { sessionId: ROOT_ID }],
-  ])
+ assert.deepEqual(services.parallelCalls, [
+    ['workspace/session-stop', { sessionIds: [CHILD_ID] }],
+    ['workspace/session-stop', { sessionIds: [ROOT_ID] }],
+ ])
   assert.deepEqual(services.events, [
     ['api-session/removed', CHILD_ID],
     ['api-session/removed', ROOT_ID],

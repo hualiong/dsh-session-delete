@@ -204,7 +204,11 @@ async function retireLiveSession(ctx, sessionId) {
 // without providers, or a refusing provider, must not block the deletion.
 async function stopSessionWork(ctx, sessionId) {
   try {
-    await ctx.parallel('workspace/session-stop', { sessionId })
+    // DSH 0.4.0-rc.1 dispatches `workspace/session-stop` with a deletion SET:
+    // the payload is `{ sessionIds: [...] }` (SessionStopRequest), not the former
+    // single-id `{ sessionId }` (SessionActivityRequest). Providers read
+    // request.sessionIds, so the old spelling silently stopped nothing.
+    await ctx.parallel('workspace/session-stop', { sessionIds: [sessionId] })
   } catch { /* stopping is best effort; deletion still proceeds */ }
 }
 
